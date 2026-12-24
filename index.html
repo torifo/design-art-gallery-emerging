@@ -5,9 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HALF — Works by people we know.</title>
   <meta name="description" content="HALF is an emerging gallery for the half-formed, the half-finished, the half-honest. Fictional gallery for design research.">
+  <meta name="theme-color" content="#F4F0E6">
+  <link rel="canonical" href="https://design.art-gallery-emerging.riumu.net/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23F4F0E6' d='M0 0h32v32H0z'/><path fill='%23D7FF3A' d='M3 17h27l-1 8H2z'/><path fill='%23161410' d='M8 6h5v8h6V6h5v20h-5v-8h-6v8H8z' transform='rotate(-4 16 16)'/></svg>">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HALF — Works by people we know.">
+  <meta property="og:description" content="An emerging gallery for the half-formed, the half-finished, the half-honest. Fictional gallery for design research.">
+  <meta property="og:url" content="https://design.art-gallery-emerging.riumu.net/">
+  <meta property="og:image" content="https://design.art-gallery-emerging.riumu.net/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HALF front page: WORKS BY PEOPLE WE KNOW. in typewriter letters, PEOPLE struck with lime highlighter">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :where(html,body){
@@ -16,28 +28,27 @@
       overflow-wrap:break-word;
       hanging-punctuation:allow-end;
     }
-    :where(h1,h2,h3,h4,p,li,dt,dd,figcaption,blockquote,a,span,small,strong,em,button){
-      line-break:strict;
-      word-break:auto-phrase;
-      overflow-wrap:break-word;
-    }
-    :where(h1,h2,h3,h4,[class*=title],[class*=brand],[class*=label],[class*=tag],[class*=kanban],[class*=seal]){text-wrap:balance}
-    :where(p,li,dd,figcaption,blockquote){text-wrap:pretty}
+    :where(h1,h2,h3,[class*=title],[class*=brand],[class*=label],[class*=tag]){text-wrap:balance}
+    :where(p,li){text-wrap:pretty}
     :root {
       --bg: #F4F0E6;
       --bg-sub: #ECE7D8;
       --bg-stamp: #1A1A1A;
       --fg: #161410;
       --fg-muted: #6B6555;
-      --fg-light: #A8A092;
       --border: #1A1A1A;
       --accent: #D7FF3A;
-      --accent-2: #FF5C8A;
+      --accent-2: #FF5C8A;      /* pink marker: tape, dots, fills */
+      --accent-2-ink: #C2124F;  /* same pink, dark enough to read as text */
       --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
       --font-serif: 'Times New Roman', Times, serif;
       --font-sans: 'Inter', sans-serif;
       --ease: cubic-bezier(0.4, 0, 0.2, 1);
       --ease-snap: cubic-bezier(0.7, 0, 0.3, 1);
+      --spring: cubic-bezier(.3, 1.45, .5, 1);
+      --pad: clamp(1.1rem, 5vw, 3.2rem);
+      --sec: 5.6rem;
+      --torn: polygon(0 0, 100% 0, 100% calc(100% - 9px), 94% calc(100% - 3px), 88% calc(100% - 10px), 81% calc(100% - 4px), 73% calc(100% - 12px), 66% calc(100% - 5px), 58% calc(100% - 9px), 49% calc(100% - 1px), 41% calc(100% - 8px), 33% calc(100% - 3px), 25% calc(100% - 11px), 17% calc(100% - 4px), 9% calc(100% - 9px), 0 calc(100% - 2px));
     }
     html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
     body {
@@ -46,7 +57,6 @@
       font-family: var(--font-serif);
       font-size: 17px;
       line-height: 1.5;
-      overflow-x: hidden;
       min-height: 100vh;
     }
     /* Paper noise overlay */
@@ -63,16 +73,30 @@
     a { color: inherit; text-decoration: none; }
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
     button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .ph { display: inline-block; }
 
-    /* Loader — brand jolt landing */
+    .skip {
+      position: absolute; top: 0; left: var(--pad); z-index: 9500;
+      display: inline-flex; align-items: center;
+      min-height: 46px; padding: 0 1rem;
+      background: var(--accent);
+      border: 1.5px solid var(--border);
+      font: 600 14px/1 var(--font-mono);
+      translate: 0 -110%;
+      transition: translate .2s var(--ease-snap);
+    }
+    .skip:focus-visible { translate: 0 8px; }
+
+    /* Loader — brand jolt landing, then it clears itself (no JS needed) */
     .loader {
       position: fixed; inset: 0; z-index: 10000;
       background: var(--bg);
       display: flex; align-items: center; justify-content: center;
       pointer-events: none;
+      animation: loader-out .35s 1.3s forwards;
     }
-    .loader.gone { opacity: 0; transition: opacity .35s .1s; }
-    .loader.hidden { display: none; }
+    @keyframes loader-out { to { opacity: 0; visibility: hidden; } }
     .loader-brand {
       font-family: var(--font-mono);
       font-weight: 600;
@@ -95,10 +119,24 @@
       100% { opacity: 1; transform: translateY(0) rotate(0); }
     }
 
+    /* Header — torn paper bottom */
+    .site-head {
+      position: relative; z-index: 700;
+      padding: 2.6rem var(--pad) 1.4rem;
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 1rem;
+      background: var(--bg);
+    }
+    .site-head::after {
+      content: "";
+      position: absolute; left: 0; right: 0; bottom: -10px; height: 14px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 14' preserveAspectRatio='none'><path d='M0 4 L40 2 L75 7 L120 1 L170 6 L220 3 L270 8 L320 2 L380 5 L440 1 L500 6 L560 3 L620 7 L680 2 L740 5 L800 1 L860 6 L920 3 L980 7 L1040 2 L1100 5 L1160 3 L1200 6 L1200 14 L0 14 Z' fill='%231A1A1A'/></svg>");
+      background-size: 100% 100%;
+    }
     /* Punchholes — decorative */
     .punchholes {
       position: absolute; top: 18px; left: 0; right: 0;
-      pointer-events: none; z-index: 5;
+      pointer-events: none;
       display: flex; justify-content: space-between;
       padding: 0 6vw;
     }
@@ -107,54 +145,52 @@
       background: var(--bg-sub);
       box-shadow: inset 0 2px 3px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.18);
     }
-
-    /* Nav — torn paper bottom */
-    nav.site-nav {
-      position: relative;
-      padding: 2.6rem clamp(1.1rem, 5vw, 3.2rem) 1.4rem;
-      display: flex; justify-content: space-between; align-items: baseline;
-      gap: 1rem; flex-wrap: wrap;
-      background: var(--bg);
-    }
-    nav.site-nav::after {
-      content: "";
-      position: absolute; left: 0; right: 0; bottom: -10px; height: 14px;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 14' preserveAspectRatio='none'><path d='M0 4 L40 2 L75 7 L120 1 L170 6 L220 3 L270 8 L320 2 L380 5 L440 1 L500 6 L560 3 L620 7 L680 2 L740 5 L800 1 L860 6 L920 3 L980 7 L1040 2 L1100 5 L1160 3 L1200 6 L1200 14 L0 14 Z' fill='%231A1A1A'/></svg>");
-      background-size: 100% 100%;
-    }
     .brand {
+      position: relative;
+      display: inline-flex; align-items: center;
+      min-height: 46px;
       font-family: var(--font-mono);
       font-weight: 600;
       font-size: clamp(2.4rem, 6vw, 3.4rem);
       letter-spacing: -.02em;
       line-height: 1;
-      display: inline-block;
-      transform: rotate(-1.5deg);
+      rotate: -1.5deg;
+      transition: rotate .25s var(--ease-snap), scale .15s var(--ease);
     }
+
+    /* Nav — one list: a row on wide screens, a taped slip on phones */
+    .site-nav { margin-block: -8px; }
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      height: 46px; padding: 0 .8rem;
+      font: 600 14px/1 var(--font-mono);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      box-shadow: 3px 3px 0 var(--fg);
+      transition: translate .15s var(--ease-snap), scale .15s var(--ease), box-shadow .15s var(--ease-snap), background-color .2s var(--ease);
+    }
+    .menu-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+    .menu-btn path { transform-box: fill-box; transform-origin: center; transition: translate .2s var(--ease-snap), rotate .2s var(--ease-snap); }
+    .site-nav:has(:popover-open) .menu-btn { translate: 3px 3px; box-shadow: 0 0 0 var(--fg); background: var(--accent); }
+    .site-nav:has(:popover-open) .menu-btn path:first-child { translate: 0 4px; rotate: 45deg; }
+    .site-nav:has(:popover-open) .menu-btn path:last-child { translate: 0 -4px; rotate: -45deg; }
     .nav-links {
-      display: flex;
-      align-items: baseline;
+      list-style: none;
       font-family: var(--font-sans);
-      font-size: 14px;
       font-weight: 500;
       text-transform: lowercase;
     }
     .nav-links a {
-      display: inline-block;
-      padding: .15rem .3rem;
-      border-bottom: 2px solid transparent;
-      transition: border-color .2s var(--ease), background .2s var(--ease);
+      display: flex; align-items: center;
+      min-height: 46px; padding: 0 .3rem;
+      background: linear-gradient(var(--accent), var(--accent)) 0 60% / 0 1.2em no-repeat;
+      transition: background-size .25s var(--ease), scale .15s var(--ease);
     }
-    .nav-links a:hover { border-bottom-color: var(--fg); background: var(--accent); }
-    .nav-links a:nth-child(1) { margin-right: 1.4rem; }
-    .nav-links a:nth-child(2) { margin-right: 2.2rem; }
-    .nav-links a:nth-child(3) { margin-right: 1.1rem; }
-    .nav-links a:nth-child(4) { margin-right: 1.9rem; }
-    .nav-links a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .nav-links a:focus-visible { background-size: 100% 1.2em; }
 
     /* Hero */
     .hero {
-      padding: clamp(2.2rem, 6vw, 5rem) clamp(1.1rem, 5vw, 3.2rem) clamp(2rem, 5vw, 4rem);
+      padding: clamp(2.2rem, 6vw, 5rem) var(--pad) clamp(2rem, 5vw, 4rem);
       display: grid;
       grid-template-columns: 1.15fr .85fr;
       gap: clamp(1.4rem, 4vw, 3rem);
@@ -168,7 +204,7 @@
       letter-spacing: -.03em;
     }
     .hero-text h1 .l1 { display: block; transform: translateX(-.4rem); }
-    .hero-text h1 .l2 { display: block; transform: translateX(2.4rem); color: var(--fg); position: relative; }
+    .hero-text h1 .l2 { display: block; transform: translateX(2.4rem); position: relative; isolation: isolate; }
     .hero-text h1 .l2::after {
       content: ""; position: absolute; left: -.2rem; right: -.4rem; bottom: .12em; height: .42em;
       background: var(--accent); z-index: -1; transform: skewX(-6deg);
@@ -181,7 +217,7 @@
       color: var(--fg-muted);
       text-transform: uppercase;
       letter-spacing: .04em;
-      display: inline-flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+      display: inline-flex; align-items: center; gap: .2rem .6rem; flex-wrap: wrap;
       border-top: 1.5px solid var(--border);
       padding-top: .9rem;
     }
@@ -195,7 +231,7 @@
       padding: 14px 14px 56px;
       border: 1.5px solid var(--border);
       box-shadow: 6px 7px 0 var(--fg);
-      transform: rotate(-3deg);
+      rotate: -3deg;
       max-width: 360px;
       width: 100%;
     }
@@ -217,44 +253,80 @@
     .hero-snap .tape-1 { top: -12px; left: -10px; transform: rotate(-14deg); }
     .hero-snap .tape-2 { bottom: -8px; right: -6px; width: 70px; height: 18px; transform: rotate(8deg); background: rgba(255,92,138,.55); }
 
-    /* Marquee */
+    /* Open Call note — in the flow; pinned to the corner only where there is room beside the works */
+    .sticky-cta {
+      position: relative;
+      display: grid; grid-template-columns: 1fr auto; align-items: end;
+      gap: .2rem .8rem;
+      max-width: 380px;
+      margin-top: 2.2rem;
+      padding: .9rem 1rem;
+      background: var(--accent);
+      border: 1.5px solid var(--border);
+      box-shadow: 5px 6px 0 var(--fg);
+      font: 600 16px/1.2 var(--font-mono);
+      rotate: 1.2deg;
+      transition: rotate .25s var(--ease-snap), translate .25s var(--ease-snap), scale .15s var(--ease);
+    }
+    .sticky-cta:active, .sticky-cta:focus-visible { rotate: 0deg; }
+    .sticky-cta::before {
+      content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-6deg);
+      width: 60px; height: 16px;
+      background: rgba(255,255,255,.55);
+      border: 1.5px solid rgba(0,0,0,.18);
+      mix-blend-mode: multiply;
+    }
+    .sticky-cta .label {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+    .sticky-cta .title { text-wrap: wrap; }
+    .sticky-cta .arrow {
+      font-size: 14px;
+      font-weight: 400;
+      border-bottom: 2px solid var(--fg);
+      padding-bottom: 1px;
+    }
+
+    /* Marquee — two equal runs, so it never starts or loops on an empty band */
     .marquee {
       border-top: 2px solid var(--border);
       border-bottom: 2px solid var(--border);
       background: var(--bg-sub);
-      overflow: hidden;
+      overflow: clip;
       padding: .8rem 0;
       font-family: var(--font-mono);
       font-size: clamp(1rem, 2.4vw, 1.6rem);
       white-space: nowrap;
     }
     .marquee-track {
-      display: inline-block;
-      animation: scroll 60s linear infinite;
-      padding-left: 100%;
+      display: flex; width: max-content;
+      animation: scroll 40s linear infinite;
     }
-    .marquee-track span { margin-right: 3rem; }
-    .marquee-track .ast { color: var(--accent-2); }
-    @keyframes scroll {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-run { display: flex; justify-content: space-between; gap: 3rem; min-width: 100vw; padding-right: 3rem; }
+    .marquee-run .ast { color: var(--accent-2); }
+    @keyframes scroll { to { translate: -50% 0; } }
 
     /* Sections */
     .section {
-      padding: clamp(3.4rem, 7vw, 6rem) clamp(1.1rem, 5vw, 3.2rem);
+      padding: var(--sec) var(--pad);
       border-bottom: 2px solid var(--border);
       position: relative;
     }
     .section-head {
       display: flex; align-items: baseline; justify-content: space-between;
-      gap: 1rem; flex-wrap: wrap;
+      gap: .8rem 1rem; flex-wrap: wrap;
       margin-bottom: 2.4rem;
     }
     .section-head h2 {
       font-family: var(--font-mono);
       font-weight: 600;
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(1.9rem, 5vw, 3.4rem);
       letter-spacing: -.02em;
       line-height: 1;
     }
@@ -269,25 +341,37 @@
       background: var(--bg);
     }
 
-    /* Works masonry */
+    /* Reveal — papers are hidden only after the script has marked the page */
+    .reveal { transition: opacity .55s var(--ease-snap), translate .55s var(--ease-snap); }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.in) { opacity: 0; translate: 0 20px; }
+    }
+
+    /* Works — posters. --t is the tilt; --x --y --s --a come from the pull */
+    #works { overflow-x: clip; }
     .works {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1.2rem 1.4rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.4rem 1.8rem;
       align-items: start;
     }
     .work {
+      --t: 0deg; --x: 0; --y: 0; --s: 0; --a: 0; --lift: 0px;
       position: relative;
       background: #fff;
       border: 1.5px solid var(--border);
       padding: 10px 10px 14px;
       box-shadow: 5px 6px 0 var(--fg);
-      transition: transform .35s var(--ease-snap), box-shadow .35s var(--ease-snap);
+      rotate: calc(var(--t) + var(--x) * .06deg);
+      translate: calc(var(--x) * 1px) calc(var(--y) * 1px - var(--lift));
+      transform: rotate(calc(var(--a) * 1rad)) scale(calc(1 + var(--s)), calc(1 - var(--s) * .6)) rotate(calc(var(--a) * -1rad));
+      transition: rotate .48s var(--spring), translate .48s var(--spring), transform .48s var(--spring), scale .15s var(--ease), box-shadow .35s var(--ease-snap), opacity .55s var(--ease-snap);
     }
-    .work:hover { transform: rotate(0) translateY(-3px) !important; box-shadow: 7px 9px 0 var(--fg); }
-    .work .img { aspect-ratio: 4/5; overflow: hidden; background: var(--bg-sub); }
-    .work .img img { transition: transform .6s var(--ease); }
-    .work:hover .img img { transform: scale(1.03); }
+    .work[data-pull] { z-index: 2; scale: .98; transition: scale .08s var(--ease); }
+    .work .img { aspect-ratio: 4/5; overflow: hidden; background: var(--bg-sub); cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+    .work[data-pull] .img { cursor: grabbing; }
+    .work .img img { transition: scale .6s var(--ease); }
+    .work:nth-child(6) .img { aspect-ratio: 4/3; }
     .work-info {
       padding: .55rem .15rem 0;
       font-family: var(--font-mono);
@@ -319,13 +403,14 @@
       border: 1.5px solid rgba(0,0,0,.15);
       transform: rotate(-12deg);
       mix-blend-mode: multiply;
+      z-index: 1;
     }
-    .work:nth-child(1) { grid-column: 1 / span 4; transform: rotate(-1.5deg); margin-top: .8rem; }
-    .work:nth-child(2) { grid-column: 5 / span 5; transform: rotate(1.4deg); margin-top: 3.2rem; }
-    .work:nth-child(3) { grid-column: 10 / span 3; transform: rotate(-2deg); }
-    .work:nth-child(4) { grid-column: 2 / span 4; transform: rotate(2deg); margin-top: 1.6rem; }
-    .work:nth-child(5) { grid-column: 7 / span 4; transform: rotate(-1.2deg); margin-top: .4rem; }
-    .work:nth-child(6) { grid-column: 4 / span 5; transform: rotate(1.8deg); margin-top: 2rem; }
+    .work:nth-child(1) { --t: -1.5deg; }
+    .work:nth-child(2) { --t: 1.4deg; }
+    .work:nth-child(3) { --t: -2deg; }
+    .work:nth-child(4) { --t: 2deg; }
+    .work:nth-child(5) { --t: -1.2deg; }
+    .work:nth-child(6) { --t: 1.8deg; }
 
     /* Artist intro */
     .artist {
@@ -339,7 +424,7 @@
       padding: 14px 14px 56px;
       border: 1.5px solid var(--border);
       box-shadow: 5px 6px 0 var(--fg);
-      transform: rotate(-2deg);
+      rotate: -2deg;
       max-width: 340px;
       width: 100%;
       position: relative;
@@ -357,26 +442,28 @@
       border: 1.5px solid rgba(0,0,0,.15);
       transform: rotate(10deg);
       mix-blend-mode: multiply;
+      z-index: 1;
     }
     .artist-letter {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1.7;
       color: var(--fg);
       max-width: 36rem;
-      white-space: pre-line;
       background: var(--bg-sub);
       padding: 1.4rem 1.6rem;
       border: 1.5px solid var(--border);
-      transform: rotate(.4deg);
+      rotate: .4deg;
       position: relative;
     }
+    .artist-letter p + p { margin-top: 1.7em; }
     .artist-letter::before {
       content: "TYPED ON A WHIRLPOOL";
       position: absolute; top: -10px; left: 14px;
       background: var(--bg);
       padding: 0 .4rem;
-      font-size: 11px;
+      font-size: 12px;
+      line-height: 18px;
       color: var(--fg-muted);
       letter-spacing: .08em;
     }
@@ -390,7 +477,7 @@
       padding: 2.2rem 2rem 2rem;
       border: 1.5px solid var(--border);
       box-shadow: 6px 7px 0 var(--fg);
-      transform: rotate(-.6deg);
+      rotate: -.6deg;
       position: relative;
     }
     .about-letter::after {
@@ -410,34 +497,31 @@
       letter-spacing: .02em;
     }
     .about-letter p {
-      font-family: var(--font-serif);
       font-size: 17px;
       line-height: 1.55;
       margin-bottom: 1rem;
     }
-    .about-letter p:last-of-type { margin-bottom: 1.4rem; }
     .signature {
-      font-family: var(--font-serif);
+      margin-top: .4rem;
       font-style: italic;
       font-size: 1.5rem;
-      color: var(--fg);
-      transform: rotate(-3deg);
+      rotate: -3deg;
       display: inline-block;
       border-bottom: 2px solid var(--fg);
       padding-bottom: .15rem;
     }
-    .signed-by {
+    .about-letter .signed-by {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       color: var(--fg-muted);
       text-transform: uppercase;
-      margin-top: .4rem;
+      margin: .6rem 0 0;
     }
 
     /* Events — tickets */
     .events {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
       gap: 1.4rem;
     }
     .ticket {
@@ -450,14 +534,16 @@
       gap: 1rem;
       align-items: flex-start;
       box-shadow: 4px 5px 0 var(--fg);
-      transition: transform .25s var(--ease-snap);
+      transition: rotate .25s var(--ease-snap), translate .55s var(--ease-snap), opacity .55s var(--ease-snap);
     }
-    .ticket:nth-child(1) { transform: rotate(-.8deg); }
-    .ticket:nth-child(2) { transform: rotate(.6deg); }
-    .ticket:nth-child(3) { transform: rotate(-.3deg); }
-    .ticket:hover { transform: rotate(0) translateY(-2px); }
+    /* 場所と時刻は、札の高さがそろったときに下でそろえる */
+    .ev-body { align-self: stretch; display: flex; flex-direction: column; }
+    .ticket:nth-child(1) { rotate: -.8deg; }
+    .ticket:nth-child(2) { rotate: .6deg; }
+    .ticket:nth-child(3) { rotate: -.3deg; }
+    /* perforation, in the gap between the stub and the text */
     .ticket::before {
-      content: ""; position: absolute; top: 50%; left: 88px; transform: translateY(-50%);
+      content: ""; position: absolute; top: 10%; left: calc(1.2rem + 80px + .5rem);
       width: 1.5px; height: 80%;
       background-image: linear-gradient(var(--border) 50%, transparent 50%);
       background-size: 1.5px 7px;
@@ -471,10 +557,10 @@
       background: var(--bg);
       transform: rotate(-2deg);
     }
-    .stamp-date .m { font-size: 11px; text-transform: uppercase; color: var(--accent-2); letter-spacing: .06em; }
+    .stamp-date .m { font-size: 12px; text-transform: uppercase; color: var(--accent-2-ink); letter-spacing: .06em; }
     .stamp-date .d { font-size: 1.7rem; line-height: 1; color: var(--fg); }
-    .stamp-date .y { font-size: 10px; color: var(--fg-muted); letter-spacing: .04em; }
-    .ev-body h4 {
+    .stamp-date .y { font-size: 12px; color: var(--fg-muted); letter-spacing: .04em; }
+    .ev-body h3 {
       font-family: var(--font-mono);
       font-weight: 600;
       font-size: 1rem;
@@ -482,61 +568,18 @@
       margin-bottom: .35rem;
     }
     .ev-body p {
-      font-family: var(--font-serif);
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1.45;
       color: var(--fg-muted);
     }
     .ev-body .where {
       display: inline-block;
-      margin-top: .5rem;
+      margin-top: auto; padding-top: .5rem;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 13px;
       text-transform: uppercase;
       color: var(--fg);
       border-bottom: 2px solid var(--accent);
-      padding-bottom: 1px;
-    }
-
-    /* Open Call sticky */
-    .sticky-cta {
-      position: fixed;
-      bottom: 26px; right: 20px;
-      z-index: 800;
-      background: var(--accent);
-      border: 1.5px solid var(--border);
-      padding: .9rem 1rem;
-      width: 180px;
-      transform: rotate(4deg);
-      box-shadow: 5px 6px 0 var(--fg);
-      font-family: var(--font-mono);
-      transition: transform .25s var(--ease-snap);
-    }
-    .sticky-cta:hover { transform: rotate(0) translateY(-2px); }
-    .sticky-cta::before {
-      content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-6deg);
-      width: 60px; height: 16px;
-      background: rgba(255,255,255,.55);
-      border: 1.5px solid rgba(0,0,0,.18);
-      mix-blend-mode: multiply;
-    }
-    .sticky-cta .label {
-      font-size: 10px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--fg-muted);
-      margin-bottom: .25rem;
-    }
-    .sticky-cta .title {
-      font-weight: 600;
-      font-size: 15px;
-      line-height: 1.15;
-      margin-bottom: .45rem;
-    }
-    .sticky-cta .arrow {
-      display: inline-block;
-      font-size: 12px;
-      border-bottom: 2px solid var(--fg);
       padding-bottom: 1px;
     }
 
@@ -555,7 +598,7 @@
     }
     .submit-block p {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 15px;
       color: var(--fg-muted);
       margin-bottom: 1.1rem;
     }
@@ -565,32 +608,29 @@
       padding-bottom: .25rem;
     }
     .submit-row input {
-      flex: 1;
+      flex: 1; min-width: 0;
+      height: 46px;
       border: 0;
       background: transparent;
-      padding: .6rem 0;
-      outline: 0;
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 16px;
     }
+    .submit-row ::placeholder { font-size: 14px; color: var(--fg-muted); opacity: 1; }
     .submit-row button {
+      height: 46px;
       border: 0;
       background: var(--fg);
       color: var(--bg);
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 13px;
-      padding: .55rem .9rem;
-      cursor: pointer;
+      font: 600 16px/1 var(--font-mono);
+      padding: 0 1rem;
       letter-spacing: .04em;
+      transition: background-color .2s var(--ease), color .2s var(--ease), scale .15s var(--ease);
     }
-    .submit-row button:hover { background: var(--accent-2); color: var(--fg); }
 
     /* Footer */
     footer {
-      padding: 3rem clamp(1.1rem, 5vw, 3.2rem) 2rem;
+      padding: 3rem var(--pad) 2rem;
       background: var(--bg-sub);
-      border-top: 2px solid var(--border);
       font-family: var(--font-mono);
       font-size: 13px;
       color: var(--fg-muted);
@@ -601,107 +641,171 @@
       gap: 1.6rem;
       margin-bottom: 2rem;
     }
-    .foot-grid h5 {
-      font-family: var(--font-mono);
-      font-size: 11px;
+    .foot-grid h2 {
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: .1em;
       color: var(--fg);
       margin-bottom: .55rem;
     }
-    .foot-grid p, .foot-grid a { line-height: 1.55; display: block; }
-    .foot-grid a:hover { background: var(--accent); color: var(--fg); }
-    .foot-brand {
-      font-family: var(--font-mono);
+    .foot-grid p { line-height: 1.55; }
+    .foot-grid .foot-brand {
       font-weight: 600;
       font-size: 2rem;
       color: var(--fg);
-      transform: rotate(-1.5deg);
-      display: inline-block;
+      rotate: -1.5deg;
+      width: fit-content;
       line-height: 1;
       margin-bottom: .6rem;
     }
+    /* stacked at the left, so the pinned note never sits on the "it does not exist" line */
     .disclaim {
       border-top: 1.5px solid var(--border);
       padding-top: 1rem;
-      display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-      font-size: 11px;
+      display: grid; gap: .5rem;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: .04em;
     }
 
-    /* Reveal */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s var(--ease-snap), transform .55s var(--ease-snap); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-    .work.reveal.in:nth-child(1) { transform: rotate(-1.5deg); }
-    .work.reveal.in:nth-child(2) { transform: rotate(1.4deg); }
-    .work.reveal.in:nth-child(3) { transform: rotate(-2deg); }
-    .work.reveal.in:nth-child(4) { transform: rotate(2deg); }
-    .work.reveal.in:nth-child(5) { transform: rotate(-1.2deg); }
-    .work.reveal.in:nth-child(6) { transform: rotate(1.8deg); }
+    /* Focus and press */
+    :focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; box-shadow: 0 0 0 3px var(--accent); }
+    a:active, button:active { scale: .97; transition-duration: .08s; }
+    @media (hover: hover) {
+      .brand:hover, .sticky-cta:hover, .ticket:hover { rotate: 0deg; }
+      .sticky-cta:hover, .ticket:hover { translate: 0 -2px; }
+      .nav-links a:hover { background-size: 100% 1.2em; }
+      .menu-btn:hover { background: var(--accent); }
+      .submit-row button:hover { background: var(--accent-2); color: var(--fg); }
+      .work:hover { --t: 0deg; --lift: 3px; box-shadow: 7px 9px 0 var(--fg); }
+      .work:hover .img img { scale: 1.03; }
+    }
 
-    /* Focus */
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 2px;
+    /* Wide: 12-column scrapbook, the note pinned bottom right */
+    @media (min-width: 1100px) {
+      .works { grid-template-columns: repeat(12, 1fr); gap: 1.2rem 1.4rem; }
+      .work:nth-child(1) { grid-column: 1 / span 4; margin-top: .8rem; }
+      .work:nth-child(2) { grid-column: 5 / span 5; margin-top: 3.2rem; }
+      .work:nth-child(3) { grid-column: 10 / span 3; }
+      .work:nth-child(4) { grid-column: 2 / span 4; margin-top: 1.6rem; }
+      .work:nth-child(5) { grid-column: 7 / span 4; margin-top: .4rem; }
+      .work:nth-child(6) { grid-column: 4 / span 5; margin-top: 2rem; }
+      .artist-letter p { white-space: pre-line; }
+      .sticky-cta { position: fixed; right: 20px; bottom: 26px; z-index: 800; display: block; width: 180px; margin: 0; rotate: 4deg; }
+      .sticky-cta .label, .sticky-cta .title { display: block; margin-bottom: .4rem; }
+      .sticky-cta .arrow { display: inline-block; }
+    }
+
+    /* Header row */
+    @media (min-width: 761px) {
+      .menu-btn { display: none; }
+      .slip { display: contents; }
+      .nav-links { display: flex; align-items: baseline; font-size: 14px; }
+      .nav-links li:nth-child(1) { margin-right: 1.4rem; }
+      .nav-links li:nth-child(2) { margin-right: 2.2rem; }
+      .nav-links li:nth-child(3) { margin-right: 1.1rem; }
+      .nav-links li:nth-child(4) { margin-right: 1.9rem; }
     }
 
     /* Mobile */
     @media (max-width: 760px) {
+      :root { --sec: 3.6rem; --head: 64px; }
+      html { scroll-padding-top: calc(var(--head) + 8px); }
       body { font-size: 16px; }
-      .punchholes { padding: 0 8vw; }
-      nav.site-nav { padding-top: 2rem; }
-      .nav-links { width: 100%; flex-wrap: wrap; gap: .8rem; }
-      .nav-links a { margin-right: 0 !important; }
-      .nav-links a:nth-child(n+4) { display: none; }
-      .brand { transform: rotate(-.5deg); }
+      .site-head { position: sticky; top: 0; height: var(--head); padding-block: 0; align-items: center; }
+      .punchholes { top: 25px; justify-content: center; gap: 56px; padding: 0; }
+      .brand { font-size: 2.1rem; rotate: -.5deg; }
+      .site-nav { margin: 0; }
+
+      /* Menu: a torn slip slapped on, then the tape */
+      .slip {
+        inset: calc(var(--head) + 6px) 16px auto auto;
+        width: min(76vw, 280px);
+        overflow: visible; border: 0; background: none; color: inherit;
+        transform-origin: 40% 0;
+        opacity: 0; translate: 4px 18px; rotate: 5deg;
+        transition: opacity .16s var(--ease), translate .2s var(--ease), rotate .2s var(--ease), scale .2s var(--ease), display .2s allow-discrete, overlay .2s allow-discrete;
+      }
+      .slip:popover-open {
+        opacity: 1; translate: 0 0; rotate: -1.5deg; scale: 1;
+        transition: opacity .1s var(--ease), translate .28s var(--spring), rotate .28s var(--spring), scale .28s var(--spring), display .28s allow-discrete, overlay .28s allow-discrete;
+      }
+      .slip::before { content: ""; position: absolute; inset: 0; translate: 5px 6px; background: var(--fg); clip-path: var(--torn); }
+      .slip::after {
+        content: ""; position: absolute; top: -11px; left: 34%;
+        width: 84px; height: 22px;
+        background: rgba(255,92,138,.55);
+        border: 1.5px solid rgba(0,0,0,.15);
+        mix-blend-mode: multiply;
+        rotate: -5deg; scale: 0 1; transform-origin: 0 50%;
+        transition: scale .14s var(--ease-snap);
+      }
+      .slip:popover-open::after { scale: 1 1; transition-delay: .18s; }
+      @starting-style {
+        .slip:popover-open { opacity: 0; translate: 0 -14px; rotate: -7deg; scale: 1.06; }
+        .slip:popover-open::after { scale: 0 1; }
+      }
+      .nav-links { position: relative; padding: 1.3rem 1.1rem 1.7rem; background: #fff; border: 1.5px solid var(--border); clip-path: var(--torn); font-size: 1.25rem; }
+      .nav-links li + li { border-top: 1.5px dashed var(--border); }
+      .nav-links a { min-height: clamp(42px, (100svh - 130px) / 5, 52px); }
+
       .hero { grid-template-columns: 1fr; gap: 2rem; }
-      .hero-text h1 .l1, .hero-text h1 .l2, .hero-text h1 .l3 { transform: translateX(0); }
-      .hero-snap { transform: rotate(-1deg); max-width: 280px; }
+      .hero-text h1 :is(.l1, .l2, .l3) { transform: none; }
+      .hero-text h1 .l2::after { right: 0; }
+      .hero-snap { rotate: -1deg; max-width: 280px; }
+      .sticky-cta { max-width: none; margin-top: 1.6rem; padding: .8rem .9rem; }
       .works { grid-template-columns: 1fr; gap: 2rem; }
-      .work:nth-child(n) { grid-column: 1 / -1; margin-top: 0; transform: rotate(-.5deg); }
-      .work:nth-child(even) { transform: rotate(.5deg); }
-      .work.reveal.in:nth-child(n) { transform: rotate(-.5deg); }
-      .work.reveal.in:nth-child(even) { transform: rotate(.5deg); }
+      .work:nth-child(odd) { --t: -.5deg; }
+      .work:nth-child(even) { --t: .5deg; }
       .artist { grid-template-columns: 1fr; }
-      .polaroid { transform: rotate(-.8deg); margin: 0 auto; }
-      .artist-letter { transform: rotate(0); font-size: 13px; }
-      .events { grid-template-columns: 1fr; }
-      .ticket:nth-child(n) { transform: rotate(-.3deg); }
-      .about-letter { transform: rotate(0); padding: 1.6rem 1.3rem; }
-      .signature { transform: rotate(-1.5deg); font-size: 1.3rem; }
-      .sticky-cta { width: 130px; padding: .65rem .75rem; bottom: 14px; right: 12px; transform: rotate(2deg); }
-      .sticky-cta .title { font-size: 13px; }
+      .polaroid { rotate: -.8deg; margin: 0 auto; }
+      .artist-letter { rotate: 0deg; }
+      .ticket:nth-child(n) { rotate: -.3deg; }
+      .about-letter { rotate: 0deg; padding: 1.6rem 1.3rem; }
+      .signature { rotate: -1.5deg; font-size: 1.3rem; }
+      .submit-row { flex-direction: column; gap: 1rem; border: 0; padding: 0; }
+      .submit-row input { flex: none; border-bottom: 2px solid var(--border); }
+      footer { font-size: 14px; }
       .foot-grid { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .work, .work:nth-child(n), .ticket:nth-child(n), .polaroid, .hero-snap, .brand, .about-letter, .sticky-cta, .signature, .artist-letter, .hero-text h1 .l1, .hero-text h1 .l2, .hero-text h1 .l3 { transform: none !important; }
-      .marquee-track { animation: none; }
-      .loader-brand span { animation: none; transform: none; opacity: 1; }
-      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .loader { display: none; }
+      .brand, .hero-snap, .sticky-cta, .slip, .work, .polaroid, .artist-letter, .about-letter, .signature, .ticket { rotate: none !important; }
+      .work { transform: none; }
+      .hero-text h1 span { transform: none; }
     }
   </style>
 </head>
-<body>
-  <div class="loader" id="loader" aria-hidden="true">
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="loader" aria-hidden="true">
     <span class="loader-brand"><span>H</span><span>A</span><span>L</span><span>F</span></span>
   </div>
 
-  <div class="punchholes" aria-hidden="true"><span></span><span></span></div>
+  <header class="site-head">
+    <div class="punchholes" aria-hidden="true"><span></span><span></span></div>
+    <a class="brand" href="#top">HALF</a>
+    <nav class="site-nav" aria-label="On this page">
+      <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg><span>menu</span>
+      </button>
+      <div class="slip" id="site-menu" popover="auto">
+        <ul class="nav-links">
+          <li><a href="#works">works</a></li>
+          <li><a href="#artists">artists</a></li>
+          <li><a href="#about">about</a></li>
+          <li><a href="#events">events</a></li>
+          <li><a href="#submit">submit</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
 
-  <nav class="site-nav">
-    <a class="brand" href="#">HALF</a>
-    <div class="nav-links">
-      <a href="#works">works</a>
-      <a href="#artists">artists</a>
-      <a href="#about">about</a>
-      <a href="#events">events</a>
-      <a href="#submit">submit</a>
-    </div>
-  </nav>
-
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="hero-text">
         <h1>
@@ -715,12 +819,21 @@
           <b>— half-formed III —</b>
           <span>MAY 12 ▸ JUN 30</span>
         </p>
+        <a class="sticky-cta" href="#submit">
+          <span class="label">★ open call</span>
+          <span class="title">Show with us <span class="ph">in fall.</span></span>
+          <span class="arrow">submit →</span>
+        </a>
       </div>
-      <div class="hero-snap" aria-hidden="false">
-        <span class="tape tape-1"></span>
-        <span class="tape tape-2"></span>
+      <div class="hero-snap">
+        <span class="tape tape-1" aria-hidden="true"></span>
+        <span class="tape tape-2" aria-hidden="true"></span>
         <div class="hero-snap-img">
-          <img src="https://images.unsplash.com/photo-1531913764164-f85c52e6e654?auto=format&fit=crop&w=720&q=70" alt="Snapshot of the gallery space, taken on a phone">
+          <img fetchpriority="high"
+            src="https://images.unsplash.com/photo-1531913764164-f85c52e6e654?auto=format&fit=crop&w=800&h=1000&q=70"
+            srcset="https://images.unsplash.com/photo-1531913764164-f85c52e6e654?auto=format&fit=crop&w=480&h=600&q=70 480w, https://images.unsplash.com/photo-1531913764164-f85c52e6e654?auto=format&fit=crop&w=800&h=1000&q=70 800w, https://images.unsplash.com/photo-1531913764164-f85c52e6e654?auto=format&fit=crop&w=1200&h=1500&q=70 1200w"
+            sizes="(max-width: 760px) 249px, 329px"
+            alt="A painting in the show, snapped on a phone: rough blocks of red, yellow and blue">
         </div>
         <p class="hero-snap-cap">opening night, may 12 — 3rd floor</p>
       </div>
@@ -728,13 +841,20 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>HALF-FORMED III</span><span class="ast">★</span>
-        <span>MEI ISHIDA</span><span>T. BRENT</span><span>lo_kappa</span>
-        <span class="ast">★</span><span>BENICIA MARR</span>
-        <span>the show is up until June 30 and then we'll see, the th</span>
-        <span class="ast">★</span>
-        <span>HALF-FORMED III</span><span class="ast">★</span>
-        <span>MEI ISHIDA</span><span>T. BRENT</span><span>lo_kappa</span>
+        <div class="marquee-run">
+          <span>HALF-FORMED III</span><span class="ast">★</span>
+          <span>MEI ISHIDA</span><span>T. BRENT</span><span>lo_kappa</span>
+          <span class="ast">★</span><span>BENICIA MARR</span>
+          <span>the show is up until June 30 and then we'll see, the th</span>
+          <span class="ast">★</span>
+        </div>
+        <div class="marquee-run">
+          <span>HALF-FORMED III</span><span class="ast">★</span>
+          <span>MEI ISHIDA</span><span>T. BRENT</span><span>lo_kappa</span>
+          <span class="ast">★</span><span>BENICIA MARR</span>
+          <span>the show is up until June 30 and then we'll see, the th</span>
+          <span class="ast">★</span>
+        </div>
       </div>
     </div>
 
@@ -746,36 +866,60 @@
       <div class="works">
         <article class="work reveal">
           <span class="tape-c" aria-hidden="true"></span>
-          <div class="img"><img src="https://images.unsplash.com/photo-1549289524-06cf8837ace5?auto=format&fit=crop&w=620&q=70" alt="Untitled (Window), Mei Ishida"></div>
+          <div class="img"><img loading="lazy" decoding="async"
+            src="https://images.unsplash.com/photo-1549289524-06cf8837ace5?auto=format&fit=crop&w=800&h=1000&q=70"
+            srcset="https://images.unsplash.com/photo-1549289524-06cf8837ace5?auto=format&fit=crop&w=480&h=600&q=70 480w, https://images.unsplash.com/photo-1549289524-06cf8837ace5?auto=format&fit=crop&w=800&h=1000&q=70 800w, https://images.unsplash.com/photo-1549289524-06cf8837ace5?auto=format&fit=crop&w=1200&h=1500&q=70 1200w"
+            sizes="(max-width: 760px) calc(100vw - 59px), (max-width: 1099px) 42vw, 29vw"
+            alt="Untitled (Window), Mei Ishida: a misty cliff with a crooked tree and a few small houses"></div>
           <div class="work-info"><span class="work-title">Untitled (Window)</span><span>Mei Ishida</span></div>
-          <span class="price" aria-label="price: 420 USD">$420</span>
+          <span class="price" role="img" aria-label="price: 420 USD">$420</span>
         </article>
         <article class="work reveal">
-          <div class="img"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=820&q=70" alt="Bedroom Painting #4, T. Brent"></div>
+          <div class="img"><img loading="lazy" decoding="async"
+            src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&crop=focalpoint&fp-x=.4&fp-y=.69&fp-z=1.7&w=800&h=1000&q=70"
+            srcset="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&crop=focalpoint&fp-x=.4&fp-y=.69&fp-z=1.7&w=480&h=600&q=70 480w, https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&crop=focalpoint&fp-x=.4&fp-y=.69&fp-z=1.7&w=800&h=1000&q=70 800w, https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&crop=focalpoint&fp-x=.4&fp-y=.69&fp-z=1.7&w=1200&h=1500&q=70 1200w"
+            sizes="(max-width: 760px) calc(100vw - 59px), (max-width: 1099px) 42vw, 37vw"
+            alt="Bedroom Painting #4, T. Brent: big green leaves in a black frame, hung on a white wall"></div>
           <div class="work-info"><span class="work-title">Bedroom Painting #4</span><span>T. Brent</span></div>
-          <span class="price" aria-label="price: 1200 USD">$1.2K</span>
+          <span class="price" role="img" aria-label="price: 1200 USD">$1.2K</span>
         </article>
         <article class="work reveal">
           <span class="tape-c" aria-hidden="true"></span>
-          <div class="img"><img src="https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?auto=format&fit=crop&w=520&q=70" alt="Half a Lemon, lo_kappa"></div>
+          <div class="img"><img loading="lazy" decoding="async"
+            src="https://images.unsplash.com/photo-1700411360368-1217dbcc3213?auto=format&fit=crop&crop=focalpoint&fp-x=.34&fp-y=.5&fp-z=1.35&w=800&h=1000&q=70"
+            srcset="https://images.unsplash.com/photo-1700411360368-1217dbcc3213?auto=format&fit=crop&crop=focalpoint&fp-x=.34&fp-y=.5&fp-z=1.35&w=480&h=600&q=70 480w, https://images.unsplash.com/photo-1700411360368-1217dbcc3213?auto=format&fit=crop&crop=focalpoint&fp-x=.34&fp-y=.5&fp-z=1.35&w=800&h=1000&q=70 800w, https://images.unsplash.com/photo-1700411360368-1217dbcc3213?auto=format&fit=crop&crop=focalpoint&fp-x=.34&fp-y=.5&fp-z=1.35&w=1200&h=1500&q=70 1200w"
+            sizes="(max-width: 760px) calc(100vw - 59px), (max-width: 1099px) 42vw, 21vw"
+            alt="Half a Lemon, lo_kappa: the cut face of half a lemon, very close"></div>
           <div class="work-info"><span class="work-title">Half a Lemon</span><span>lo_kappa</span></div>
-          <span class="price" aria-label="price: 680 USD">$680</span>
+          <span class="price" role="img" aria-label="price: 680 USD">$680</span>
         </article>
         <article class="work reveal">
-          <div class="img"><img src="https://images.unsplash.com/photo-1547333101-3d62a3afa1e1?auto=format&fit=crop&w=620&q=70" alt="Studio Floor 02, Benicia Marr"></div>
+          <div class="img"><img loading="lazy" decoding="async"
+            src="https://images.unsplash.com/photo-1727797409495-fde82e4ec276?auto=format&fit=crop&w=800&h=1000&q=70"
+            srcset="https://images.unsplash.com/photo-1727797409495-fde82e4ec276?auto=format&fit=crop&w=480&h=600&q=70 480w, https://images.unsplash.com/photo-1727797409495-fde82e4ec276?auto=format&fit=crop&w=800&h=1000&q=70 800w, https://images.unsplash.com/photo-1727797409495-fde82e4ec276?auto=format&fit=crop&w=1200&h=1500&q=70 1200w"
+            sizes="(max-width: 760px) calc(100vw - 59px), (max-width: 1099px) 42vw, 29vw"
+            alt="Studio Floor 02, Benicia Marr: open paint cans and brushes on a floor crusted with paint"></div>
           <div class="work-info"><span class="work-title">Studio Floor 02</span><span>Benicia Marr</span></div>
-          <span class="price" aria-label="price: 890 USD">$890</span>
+          <span class="price" role="img" aria-label="price: 890 USD">$890</span>
         </article>
         <article class="work reveal">
           <span class="tape-c" aria-hidden="true"></span>
-          <div class="img"><img src="https://images.unsplash.com/photo-1578321272125-4e4c4c3643c5?auto=format&fit=crop&w=720&q=70" alt="Mother's Hand, Mei Ishida"></div>
+          <div class="img"><img loading="lazy" decoding="async"
+            src="https://images.unsplash.com/photo-1602152563796-29267eb24c0f?auto=format&fit=crop&w=800&h=1000&q=70"
+            srcset="https://images.unsplash.com/photo-1602152563796-29267eb24c0f?auto=format&fit=crop&w=480&h=600&q=70 480w, https://images.unsplash.com/photo-1602152563796-29267eb24c0f?auto=format&fit=crop&w=800&h=1000&q=70 800w, https://images.unsplash.com/photo-1602152563796-29267eb24c0f?auto=format&fit=crop&w=1200&h=1500&q=70 1200w"
+            sizes="(max-width: 760px) calc(100vw - 59px), (max-width: 1099px) 42vw, 29vw"
+            alt="Mother's Hand, Mei Ishida: an old woman's hand, resting on cream cloth"></div>
           <div class="work-info"><span class="work-title">Mother's Hand</span><span>Mei Ishida</span></div>
-          <span class="price nfs" aria-label="not for sale">NFS</span>
+          <span class="price nfs" role="img" aria-label="not for sale">NFS</span>
         </article>
         <article class="work reveal">
-          <div class="img"><img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=720&q=70" alt="Carpet Triptych, lo_kappa"></div>
+          <div class="img"><img loading="lazy" decoding="async"
+            src="https://images.unsplash.com/photo-1550697318-16817b2dab3b?auto=format&fit=crop&w=800&h=600&q=70"
+            srcset="https://images.unsplash.com/photo-1550697318-16817b2dab3b?auto=format&fit=crop&w=480&h=360&q=70 480w, https://images.unsplash.com/photo-1550697318-16817b2dab3b?auto=format&fit=crop&w=800&h=600&q=70 800w, https://images.unsplash.com/photo-1550697318-16817b2dab3b?auto=format&fit=crop&w=1200&h=900&q=70 1200w"
+            sizes="(max-width: 760px) calc(100vw - 59px), (max-width: 1099px) 42vw, 37vw"
+            alt="Carpet Triptych, lo_kappa: three patterned carpets hung edge to edge"></div>
           <div class="work-info"><span class="work-title">Carpet Triptych</span><span>lo_kappa</span></div>
-          <span class="price" aria-label="price: 2400 USD">$2.4K</span>
+          <span class="price" role="img" aria-label="price: 2400 USD">$2.4K</span>
         </article>
       </div>
     </section>
@@ -786,25 +930,26 @@
         <span class="tag">letter no. 03</span>
       </div>
       <div class="artist">
-        <div class="polaroid reveal" aria-hidden="false">
+        <div class="polaroid reveal">
           <span class="tape-c" aria-hidden="true"></span>
-          <div class="img"><img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=520&q=70" alt="Mei Ishida portrait, snapshot"></div>
+          <div class="img"><img loading="lazy" decoding="async"
+            src="https://images.unsplash.com/photo-1649885593585-3da89cd10180?auto=format&fit=crop&w=800&h=1000&q=70"
+            srcset="https://images.unsplash.com/photo-1649885593585-3da89cd10180?auto=format&fit=crop&w=480&h=600&q=70 480w, https://images.unsplash.com/photo-1649885593585-3da89cd10180?auto=format&fit=crop&w=800&h=1000&q=70 800w, https://images.unsplash.com/photo-1649885593585-3da89cd10180?auto=format&fit=crop&w=1200&h=1500&q=70 1200w"
+            sizes="309px"
+            alt="Mei Ishida at her kitchen sink, looking out of the window, her face in shadow"></div>
           <p class="polaroid-cap">mei in her kitchen, march</p>
         </div>
-        <div class="artist-letter reveal">hi —
-
-I started this series in the apartment I used
+        <div class="artist-letter reveal">
+          <p>hi —</p>
+          <p>I started this series in the apartment I used
 to share with my brother. half of these were
-painted on cardboard from the moving boxes.
-
-I don't know if they are <b>finished</b> exactly.
+painted on cardboard from the moving boxes.</p>
+          <p>I don't know if they are <b>finished</b> exactly.
 they are honest, and I think that is enough
-for the moment.
-
-if you want one,
-just write me. we'll figure it out.
-
-— mei
+for the moment.</p>
+          <p>if you want one,
+just write me. we'll figure it out.</p>
+          <p>— mei</p>
         </div>
       </div>
     </section>
@@ -816,7 +961,7 @@ just write me. we'll figure it out.
       </div>
       <div class="about-letter reveal">
         <h3>Dear visitor,</h3>
-        <p>HALF is a small room on the third floor of a building that used to be a button factory. We open three afternoons a week and on the third Saturday of the month, when there is something to look at.</p>
+        <p>HALF is a small room on the third floor of a building that used to be a button factory. We open three afternoons a week, Thursday to Saturday, when there is something to look at.</p>
         <p>We show people we already know — friends, friends of friends, the person who fixed our window. We don't believe a work has to be finished to be looked at, and we don't believe a price has to be a secret. Everything that can be bought has a number on it. The things that cannot are marked NFS, and we're happy to tell you why over coffee.</p>
         <p>If any of this sounds like your kind of room, please come in. The buzzer is broken; just push the door.</p>
         <span class="signature">— Iris &amp; Wren</span>
@@ -837,7 +982,7 @@ just write me. we'll figure it out.
             <div class="y">2026</div>
           </div>
           <div class="ev-body">
-            <h4>Listening Party:<br>Side B of Nothing</h4>
+            <h3>Listening Party:<br>Side B of Nothing</h3>
             <p>An evening of unfinished tape loops and one (1) bowl of clementines. BYOB.</p>
             <span class="where">3rd floor · 7:30 PM</span>
           </div>
@@ -849,7 +994,7 @@ just write me. we'll figure it out.
             <div class="y">2026</div>
           </div>
           <div class="ev-body">
-            <h4>Zine Release:<br>HALF Quarterly #3</h4>
+            <h3>Zine Release:<br>HALF Quarterly #3</h3>
             <p>32 pages, risograph. Mei reads from her studio notes. Pay what you can.</p>
             <span class="where">3rd floor · 6:00 PM</span>
           </div>
@@ -857,11 +1002,11 @@ just write me. we'll figure it out.
         <article class="ticket reveal">
           <div class="stamp-date">
             <div class="m">Jun</div>
-            <div class="d">22</div>
+            <div class="d">27</div>
             <div class="y">2026</div>
           </div>
           <div class="ev-body">
-            <h4>Walkthrough +<br>Closing Soup</h4>
+            <h3>Walkthrough +<br>Closing Soup</h3>
             <p>Final walkthrough with the artists, followed by miso and bread. RSVP via DM.</p>
             <span class="where">3rd floor · 5:00 PM</span>
           </div>
@@ -877,38 +1022,32 @@ just write me. we'll figure it out.
       <div class="submit-block reveal">
         <h3>Send us your work.</h3>
         <p>No portfolio template. No statement required. Just a link, a name, and one sentence about what you're making this week. We answer everyone within a month, even if it's a no.</p>
-        <form class="submit-row" onsubmit="event.preventDefault(); this.querySelector('button').textContent='SENT ✓'; this.querySelector('input').value='';">
-          <input type="text" placeholder="instagram, dropbox, or any link" aria-label="link to your work">
-          <button type="submit">SUBMIT</button>
+        <form class="submit-row">
+          <input type="text" inputmode="url" required placeholder="instagram, dropbox, or any link" aria-label="link to your work">
+          <button type="submit"><span aria-live="polite">SUBMIT</span></button>
         </form>
       </div>
     </section>
   </main>
 
-  <a class="sticky-cta" href="#submit" aria-label="open call: submit your work">
-    <div class="label">★ open call</div>
-    <div class="title">Show with us in fall.</div>
-    <span class="arrow">submit →</span>
-  </a>
-
   <footer>
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">HALF</div>
-        <p>Third floor, 47 Carroll St<br>Brooklyn, NY 11231</p>
-        <p>thu–sat 1–6 pm<br>or by buzzer</p>
+        <p class="foot-brand">HALF</p>
+        <p>Third floor, 47 Button St<br>Brooklyn, NY 11231</p>
+        <p>thu–sat 1–6 pm<br>or by DM</p>
       </div>
       <div>
-        <h5>Find us</h5>
-        <a href="#">instagram / @half.gallery</a>
-        <a href="#">are.na / half-gallery</a>
-        <a href="#">substack / halfletter</a>
+        <h2>Find us</h2>
+        <p>instagram / @half.example</p>
+        <p>are.na / half-example</p>
+        <p>substack / halfletter</p>
       </div>
       <div>
-        <h5>Write us</h5>
-        <a href="#">hello@half.gallery</a>
-        <a href="#">submit@half.gallery</a>
-        <a href="#">press@half.gallery</a>
+        <h2>Write us</h2>
+        <p>hello@half.example</p>
+        <p>submit@half.example</p>
+        <p>press@half.example</p>
       </div>
     </div>
     <div class="disclaim">
@@ -918,31 +1057,57 @@ just write me. we'll figure it out.
   </footer>
 
   <script>
-    // Loader: keep brand jolt visible briefly, then fade
-    window.addEventListener('load', () => {
-      const loader = document.getElementById('loader');
-      setTimeout(() => loader.classList.add('gone'), 900);
-      setTimeout(() => loader.classList.add('hidden'), 1400);
+    // Menu: following a link takes the slip down (outside press and Esc are the browser's job)
+    const menu = document.getElementById('site-menu');
+    menu.addEventListener('click', (e) => {
+      if (e.target.closest('a') && menu.matches(':popover-open')) menu.hidePopover();
     });
-    // Fallback if 'load' is slow
-    setTimeout(() => {
-      const loader = document.getElementById('loader');
-      if (loader && !loader.classList.contains('hidden')) {
-        loader.classList.add('gone');
-        setTimeout(() => loader.classList.add('hidden'), 500);
-      }
-    }, 2200);
 
-    // Reveal on scroll
+    // Submit: a design study, nothing is sent
+    const form = document.querySelector('.submit-row');
+    const state = form.querySelector('button span');
+    form.addEventListener('submit', (e) => { e.preventDefault(); form.reset(); state.textContent = 'SENT ✓'; });
+    form.addEventListener('input', () => { state.textContent = 'SUBMIT'; });
+
+    // Reveal on scroll. The tall top margin also catches papers a fast scroll jumped over
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px' });
+    }, { rootMargin: '20000px 0px -40px' });
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    document.documentElement.classList.add('js');
+
+    // Posters pull like jelly and spring back to their tilt.
+    // Motion after "Jelly Cube" in UI Moments (MIT, (c) 2026 guanmo-ai): follow, resist, stretch along the pull, spring home
+    const band = (v) => {
+      const edge = Math.min(26, Math.max(-26, v)), over = (v - edge) * .35;
+      return edge + over / (1 + Math.abs(over) / 18);
+    };
+    document.querySelectorAll('.work').forEach((card) => {
+      const grip = card.querySelector('.img');
+      let from = null;
+      const pull = (x, y) => {
+        card.style.cssText = `--x:${x};--y:${y};--s:${Math.hypot(x, y) / 900};--a:${Math.atan2(y, x)}`;
+      };
+      const drop = () => { from = null; delete card.dataset.pull; pull(0, 0); };
+      grip.addEventListener('pointerdown', (e) => { if (e.isPrimary && e.button === 0) from = e; });
+      grip.addEventListener('pointermove', (e) => {
+        if (!from) return;
+        if (!(e.buttons & 1)) return drop();
+        const dx = e.clientX - from.clientX, dy = e.clientY - from.clientY;
+        if ('pull' in card.dataset) return pull(band(dx), band(dy));
+        if (Math.hypot(dx, dy) < 6) return;
+        if (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) { from = null; return; } // a scroll, not a pull
+        from = e;
+        card.dataset.pull = '';
+        grip.setPointerCapture(e.pointerId);
+      });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => grip.addEventListener(type, drop));
+      grip.addEventListener('dragstart', (e) => e.preventDefault());
+    });
   </script>
 </body>
 </html>

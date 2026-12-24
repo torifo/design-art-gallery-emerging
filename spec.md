@@ -3,7 +3,7 @@
 **Status:** Approved
 **Author:** torifo
 **Created:** 2026-05-22
-**Updated:** 2026-05-22
+**Updated:** 2026-12-24
 
 ---
 
@@ -23,6 +23,7 @@
 
 ### Background
 - HALF は本デザイン研究のために作成した架空ブランドであり、実在のギャラリーではない
+- 店の設定：開くのは木〜土の 13〜18 時（呼び鈴は壊れている。時間の外は DM）。会期は 5/12〜6/30 で、最終日が Closing Soup。住所は実在しない通りの名前、メールは `.example` にする
 - `design-art-gallery-emerging` リポジトリ予定
 - art-gallery シリーズ第2作（市場ロー軸 / 編集者個性軸）
 
@@ -60,16 +61,16 @@
 |----|-------------|----------|
 | FR-01 | ロード時：ブランド名がガタガタ揃わずに着地（intentional misalignment） | P0 |
 | FR-02 | 紙ノイズ・パンチホール・テープ風オーバーレイ（fixed, opacity 0.06） | P0 |
-| FR-03 | ヒーロー：見出しが2行で意図的に左右非対称、右にスナップ写真 | P0 |
+| FR-03 | ヒーロー：見出しが3行で意図的に左右非対称、右にスナップ写真 | P0 |
 | FR-04 | 作品グリッド：irregular masonry、画像が傾く（rotate ±2deg）、価格バッジ付き | P0 |
-| FR-05 | マーキー：手書き風または mono フォント、スロー、文章を途中で切る | P1 |
+| FR-05 | マーキー：手書き風または mono フォント、スロー、文章を途中で切る。同じ列を 2 本つなぎ、空の帯を見せない | P1 |
 | FR-06 | アーティスト紹介：左に Polaroid 写真、右にハンドタイプ風キャプション | P0 |
 | FR-07 | About セクション：手紙風レイアウト、署名入り | P1 |
 | FR-08 | Events セクション：チケット風カード、日付スタンプ | P1 |
-| FR-09 | Open Call CTA：付箋風、ページ右下固定 | P2 |
+| FR-09 | Open Call CTA：付箋風。幅 1100px 以上はページ右下に固定、それより狭い画面は見出しの下に置く（作品に重ねない） | P2 |
 | FR-10 | カスタムカーソル：default のまま（DIY 感を残す） | - |
-| FR-11 | ナビ：ノートの破れた紙風背景、リンク間がランダム距離 | P0 |
-| FR-12 | モバイル対応（375px基準、傾きは弱める） | P0 |
+| FR-11 | ナビ：ノートの破れた紙風背景、リンク間がランダム距離。スマホは店名とメニューボタンの 1 行にし、開くとちぎった紙に 5 項目が並ぶ | P0 |
+| FR-12 | モバイル対応（360px基準、傾きは弱める） | P0 |
 
 ---
 
@@ -82,10 +83,10 @@
 --bg-stamp:  #1A1A1A;   /* インクスタンプ黒 */
 --fg:        #161410;   /* 印刷インクほぼ黒 */
 --fg-muted:  #6B6555;   /* 鉛筆書き */
---fg-light:  #A8A092;   /* セピアミュート */
 --border:    #1A1A1A;   /* 太罫線（細罫線を使わない） */
---accent:    #D7FF3A;   /* フルオライム（highlighter pen） */
---accent-2:  #FF5C8A;   /* ピンクハイライター */
+--accent:    #D7FF3A;   /* フルオライム（highlighter pen）。地と飾りだけに使う */
+--accent-2:  #FF5C8A;   /* ピンクハイライター。地と飾りだけに使う */
+--accent-2-ink: #C2124F; /* ピンクの文字用（紙の上で 5.3:1） */
 ```
 
 ### Typography
@@ -94,7 +95,7 @@
 --font-serif:  'Times New Roman', 'Tiempos Text', Times, serif; /* Body editorial */
 --font-sans:   'Söhne', 'Inter', sans-serif;                    /* Captions, UI */
 ```
-- Google Fonts CDN: IBM Plex Mono (wght 400, 600), Inter (wght 400, 500)
+- Google Fonts CDN: IBM Plex Mono (wght 400, 600), Inter (wght 500、ナビだけ)
 - Times は OS フォントで十分（Tiempos は商用、回避）
 - Display サイズ: clamp(3rem, 8vw, 9rem)、wght 600、letter-spacing 0
 - Body サイズ: 17px / line-height 1.5 / Times serif
@@ -102,9 +103,8 @@
 
 ### Spacing
 ```css
---space-xl:    clamp(4rem, 8vw, 7rem);
---space-md:    1.6rem;
---space-sm:    0.6rem;
+--pad:  clamp(1.1rem, 5vw, 3.2rem);  /* 左右。帯・節・フッターで共通 */
+--sec:  5.6rem;                      /* 節の上下。760px 以下は 3.6rem */
 /* 余白は museum 系より詰める、紙の節約感 */
 ```
 
@@ -112,10 +112,12 @@
 ```css
 --ease:   cubic-bezier(0.4, 0, 0.2, 1);
 --ease-snap: cubic-bezier(0.7, 0, 0.3, 1);
-/* loader: brand 0.6s, ガタッと着地 (translate jolt) */
-/* hero: image rotate ±1.5deg → 0 in 0.8s */
-/* scroll reveal: opacity 0.5s + translate 20px、ease-snap */
-/* マーキー: 60s linear infinite (遅め) */
+--spring: cubic-bezier(.3, 1.45, .5, 1);
+/* loader: brand 0.6s, ガタッと着地 (translate jolt)、1.3s から消える。CSS だけで動く */
+/* scroll reveal: opacity 0.55s + translate 20px、ease-snap。隠すのは JS が印を付けたあと */
+/* メニュー: 紙 0.28s spring → テープ 0.14s */
+/* 作品: 引っぱると伸び、離すと 0.48s spring で元の傾きに戻る */
+/* マーキー: 40s linear infinite (遅め) */
 ```
 
 ### Texture
@@ -128,6 +130,8 @@
 - インスタレーション写真は床・什器が映り込む（museum 写真の真逆）
 - アーティストポートレートはカラーの Polaroid 風（白い枠付き）
 - 完全な構図を選ばず、フレームアウトを許容
+- 題名・alt と写っているものを合わせる。1 枚の作品に複数のものが写る写真は、主役 1 つに寄せて切り抜く
+- 実在の絵や壁画を、架空の作家名で載せない。同じ写真は、art-gallery シリーズの 4 サイトを通して 1 回だけ使う
 
 ---
 
@@ -135,20 +139,22 @@
 
 ```
 index.html
-├── .paper-bg            # SVG noise + texture
-├── .punchholes          # 2つの円、ヘッダー上に配置
-├── nav                  # 紙の破れ風、ロゴ "HALF" + 5リンク
+├── .loader              # "HALF" がガタッと着地
+├── header.site-head     # 紙の破れ風、ロゴ "HALF"
+│   ├── .punchholes      # 2つの円
+│   └── nav.site-nav     # .menu-btn + #site-menu（popover、5リンク）
 ├── .hero                # 2カラム左右非対称
-│   ├── .hero-text       # "WORKS BY / PEOPLE WE / KNOW" 3行スタック
+│   ├── .hero-text       # "WORKS BY / PEOPLE / WE KNOW." 3行スタック
+│   │   └── .sticky-cta  # 付箋風 CTA、1100px 以上は右下固定
 │   └── .hero-snap       # Polaroid 風スナップ、rotate -3deg
 ├── .marquee             # 現在ショー名 + アーティスト名スクロール
 ├── .section#works       # 作品 masonry グリッド
-│   └── .work-card       # 画像（rotate ±2deg）+ タイトル + 価格バッジ
+│   └── .work            # 画像（rotate ±2deg）+ タイトル + 価格バッジ
 ├── .section#artists     # アーティスト紹介、Polaroid + 手紙
 ├── .section#about       # 手紙風 About、署名入り
 ├── .section#events      # チケット風カード、3枚
-├── .opencall-sticky     # 付箋風 CTA、右下固定
-└── footer               # newsletter form + 住所 + SNS
+├── .section#submit      # Open Call の応募欄
+└── footer               # 住所 + 連絡先（架空なのでリンクにしない）
 ```
 
 ---
@@ -161,13 +167,13 @@ index.html
 | ヒーロー | 左右非対称テキスト + Polaroid 写真 | 雑誌見開きの編集体験、整然グリッドの拒否 |
 | Display font | IBM Plex Mono | typewriter / fanzine 美学、Bodoni の真逆 |
 | Body font | Times New Roman | OSデフォルト、印刷物的、無料、特権感の拒否 |
-| アクセント | Fluo lime + ピンクハイライター | highlighter pen / sticker、商業色を持つ |
+| アクセント | Fluo lime + ピンクハイライター（文字だけ濃いピンク） | highlighter pen / sticker、商業色を持つ。蛍光のままの文字は紙の上で読めない |
 | 罫線 | 太黒罫線 1.5–2px | 細罫線（高級UI）の意図的拒否、印刷物の太線 |
-| 画像 | rotate ±2deg、テープ付き | スクラップブック、museum 整列の拒否 |
+| 画像 | rotate ±2deg、テープ付き。引っぱるとばねで戻る | スクラップブック、museum 整列の拒否。貼った紙の手ざわりを出す |
 | 価格表示 | バッジ常時表示 | 透明性 = ロー層への誠実さ、隠す = ハイ層特権 |
 | カート | なし、価格バッジに "DM to buy" | DIY運営感、Instagram駆動 |
 | マーキー | 文章を途中で切る | 雑誌の余白感、完璧性の拒否 |
-| Open Call | 付箋風固定 | コミュニティ志向、入口の常時可視化 |
+| Open Call | 付箋風。広い画面は右下固定、狭い画面は見出しの下 | コミュニティ志向、入口を最初の画面に置く。スマホの幅で固定すると写真 1 枚に重なり続けるので、流れの中に置く |
 | カーソル | OSデフォルト | カスタムカーソル = 過剰演出、DIY 美学に反する |
 | Texture | paper noise + テープ + パンチホール | リアル印刷物の質感再現、3層重ね |
 
@@ -218,11 +224,28 @@ index.html
 |------|------|
 | コントラスト比 | fg #161410 on bg #F4F0E6 = 14.2:1 (AAA) |
 | 画像 rotation | prefers-reduced-motion で 0 に戻す |
-| キーボード操作 | tab可、focus-visible で fluo lime 太枠 |
-| 価格バッジ | aria-label 明示（"price: 420 USD"） |
+| キーボード操作 | tab可、focus-visible で黒の 3px 枠 + 内側に fluo lime。先頭に「Skip to content」 |
+| 価格バッジ | role="img" + aria-label 明示（"price: 420 USD"） |
 | テープ・パンチホール | aria-hidden, デコレーション |
 | 手書き風フォントは使わない | 視覚的に手書き感は色とテクスチャで作る |
 | 言語 | `<html lang="en">` |
+
+---
+
+## ボタンと配置の決まり（2026-12）
+
+| 項目 | 値 |
+|------|------|
+| ボタン（標準） | 文字 16px・高さ 46px（応募の送信） |
+| ボタン（小） | 文字 14px・高さ 46px（メニュー） |
+| 太さ・角丸 | 600・0（角を丸めない） |
+| 頭の帯 | 760px 以下は高さ 64px で上に固定（店名・穴・メニュー）。761px 以上は固定せず、同じリストを 1 行に並べる |
+| メニュー | `popover`。ちぎった紙が貼られ、あとからテープが付く。リンクの高さ 52px |
+| Open Call の付箋 | 1100px 以上は右下に固定、それより狭い画面は見出しの下。触ると傾きがまっすぐに戻る |
+| 節の間隔 | 上下 `--sec`（5.6rem、760px 以下は 3.6rem）、左右 `--pad` |
+| 文字の色 | 本文 `--fg`、補足 `--fg-muted`、ピンクの文字 `--accent-2-ink`。`--accent`・`--accent-2` は地と飾りだけ |
+| 文字の大きさ | 最小 12px、本文は 15px 以上 |
+| この店の動き | 作品のポスターを引っぱると伸び、離すとばねで元の傾きに戻る（手本：UI Moments「Jelly Cube」） |
 
 ---
 

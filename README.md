@@ -22,10 +22,14 @@ HALF is a fictional gallery created for this design study. It is not a real gall
 
 ## Design Concept
 
-- **Color**: Yellowed paper `#F4F0E6` × printing ink `#161410` × fluo lime `#D7FF3A` + hot pink `#FF5C8A`
-- **Typography**: IBM Plex Mono (display) × Times New Roman (body editorial) × Inter (UI)
+- **Color**: Yellowed paper `#F4F0E6` × printing ink `#161410` × fluo lime `#D7FF3A` + hot pink `#FF5C8A`. Lime and pink are for fills and tape only; pink text uses the darker `#C2124F`.
+- **Typography**: IBM Plex Mono (display) × Times New Roman (body editorial) × Inter (nav)
 - **Aesthetic**: DIY zine × asymmetric scrapbook × intentional imperfection
-- **UX**: Price badges always visible. Tilted images (±2°). Sticky Open Call CTA. No cart — "DM to buy".
+- **UX**: Price badges always visible. Tilted images (±2°, ±0.5° on phones). Open Call note pinned bottom right from 1100px up, below the headline on narrower screens. No cart — "DM to buy".
+- **Header & menu**: One 64px row on phones (name, punchholes, menu button). The menu is a torn slip that lands first, then its tape. From 761px up the same list sits in a row with uneven gaps.
+- **Buttons**: 16px or 14px text, both 46px high, weight 600, square corners.
+- **Motion**: Loader letters jolt into place. Posters pull like jelly and spring back to their tilt (after UI Moments "Jelly Cube"). The note straightens when touched.
+- **Photos**: What the photo shows matches its title and alt text: one work, one subject. No real painting or mural under a fictional name.
 - **Texture**: SVG paper noise + punchholes + tape decorations.
 
 ## Tech Stack
@@ -88,10 +92,14 @@ HALF は本デザイン研究のために作成した架空ギャラリーです
 
 ## デザインコンセプト
 
-- **カラー**: 黄ばんだ紙 × 印刷インク × フルオライム + ピンクハイライター
-- **フォント**: IBM Plex Mono（見出し）× Times New Roman（本文）× Inter（UI）
+- **カラー**: 黄ばんだ紙 × 印刷インク × フルオライム + ピンクハイライター。ライムとピンクは地とテープだけに使い、ピンクの文字は濃い `#C2124F` にする
+- **フォント**: IBM Plex Mono（見出し）× Times New Roman（本文）× Inter（ナビ）
 - **世界観**: DIY zine × 非対称スクラップブック × 意図的な不完全さ
-- **UX**: 価格バッジ常時表示、画像が ±2° 傾く、付箋風 Open Call CTA。カート無し、"DM to buy"
+- **UX**: 価格バッジ常時表示、画像が ±2° 傾く（スマホは ±0.5°）。Open Call の付箋は 1100px 以上で右下に固定、狭い画面では見出しの下。カート無し、"DM to buy"
+- **頭の帯とメニュー**: スマホは高さ 64px の 1 行（店名・パンチホール・メニュー）。メニューはちぎった紙が貼られ、あとからテープが付く。761px 以上は同じリストを不揃いな間隔で横に並べる
+- **ボタン**: 文字 16px か 14px、高さはどちらも 46px、太さ 600、角は丸めない
+- **動き**: ローダーの文字がガタッと着地する。作品は引っぱると伸び、離すとばねで元の傾きに戻る（手本は UI Moments「Jelly Cube」）。付箋は触るとまっすぐになる
+- **写真**: 題名・alt と写っているものを合わせる。1 つの作品に主役は 1 つ。実在の絵や壁画を、架空の作家名で載せない
 - **テクスチャ**: SVG 紙ノイズ + パンチホール + テープ装飾
 
 ## 技術
